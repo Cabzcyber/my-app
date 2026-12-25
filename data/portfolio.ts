@@ -63,7 +63,7 @@ export const PROFILE = {
   shortBio:
     'A Full Stack Developer who designs and develops innovative and useful software apps, contributing to businesses and agencies to increase profits through my developed software products and websites.',
   fullBio:
-    'To Learn and Earn Experience — I am a 3rd year IT student, cybersecurity and IT support enthusiast eager to gain and apply practical experience across both technical and ethical domains beyond my comfort zone. Consistently building strong academic foundations (Top Performing student) while pursuing hands-on certifications and real-world software & IoT builds.',
+    'I am a 4th year IT student (Top Performing student) and Full Stack Developer specializing in custom websites, software products, and Shopify storefronts. I help businesses and agencies increase marketing impact, sales, and profits through thoughtfully designed and engineered digital solutions—backed by hands-on certifications and real-world software, cybersecurity, and IoT builds.',
   socials: {
     github: 'https://github.com/Cabzcyber',
     linkedin: 'https://www.linkedin.com/in/luke-cabatingan-99076b285',
