@@ -1,71 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #f8f9fa;
-  --topo-fill: transparent;
-  --topo-stroke: rgba(0, 0, 0, 0.06);
-  
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --text-muted: #666666;
-  
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-border: rgba(0, 0, 0, 0.1);
-  --hover-bg: rgba(255, 255, 255, 0.95);
-  --hover-border: rgba(0, 0, 0, 0.15);
-  
-  --brand-color: #568aa3;
-  --glass-bg: rgba(255, 255, 255, 0.85);
-  --timeline-line: #dee2e6;
-  --timeline-dot: #4a4a4a;
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Core Palette (from reference swatches) */
+  --palette-espresso: #6F5849;
+  --palette-taupe: #A78B71;
+  --palette-gold: #E5BF89;
+  --palette-parchment: #F6EBCE;
 
-[data-theme='dark'] {
-  --bg-primary: #232323;
-  --topo-fill: #222;
-  --topo-stroke: #333;
-  
-  --text-primary: #ffffff;
-  --text-secondary: #cccccc;
-  --text-muted: #888888;
-  
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --card-border: rgba(255, 255, 255, 0.05);
-  --hover-bg: rgba(255, 255, 255, 0.1);
-  --hover-border: rgba(255, 255, 255, 0.15);
-  
-  --brand-color: #568aa3;
-  --glass-bg: rgba(25, 25, 25, 0.6);
-  --timeline-line: #444;
-  --timeline-dot: #fff;
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  /* Semantic Surface & Ink Tokens */
+  --bg-canvas: #F6EBCE;
+  --bg-sidebar: #F2E5C3;
+  --bg-card: rgba(255, 251, 240, 0.58);
+  --bg-card-solid: #FAF3DF;
+  --bg-pill: rgba(255, 251, 240, 0.65);
+
+  --ink-primary: #3B2D24;
+  --ink-secondary: #6F5849;
+  --ink-muted: #8C735B;
+
+  --border-hairline: rgba(111, 88, 73, 0.16);
+  --border-strong: rgba(111, 88, 73, 0.3);
+  --grid-line: rgba(111, 88, 73, 0.065);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-body::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+/* Editorial Graph-Paper Canvas */
+.bg-graph-paper {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+/* Fine tactile paper grain */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Subtle custom scrollbar matching parchment palette */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 113, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(111, 88, 73, 0.65);
+}
+
+/* GitHub Contribution Calendar Tooltip & Sizing */
+.react-activity-calendar__tooltip {
+  width: max-content;
+  max-width: calc(100vw - 20px);
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.375rem;
+  background-color: #3B2D24;
+  color: #F6EBCE;
+  font-size: 11px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  z-index: 60;
+  box-shadow: 0 6px 16px rgba(59, 45, 36, 0.22);
+}
+
+.react-activity-calendar__tooltip-arrow {
+  fill: #3B2D24;
+}
+
+.github-calendar-wrap .react-activity-calendar__footer {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+  gap: 0.5rem;
 }

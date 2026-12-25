@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "../components/CustomCursor";
-import MiniPlayer from "../components/MiniPlayer";
-import ThemeToggle from "../components/ThemeToggle";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +12,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata: Metadata = {
-  title: "CabzCyber | Portfolio",
-  description: "Personal portfolio of Luke Zichri Cabatingan (Cabz), IT Student & Cybersecurity Enthusiast.",
+  title: "Luke Zichri Cabatingan (Cabz) | Portfolio",
+  description:
+    "Portfolio of Luke Zichri Cabatingan — Full Stack Developer designing and developing innovative software products and websites.",
 };
 
 export default function RootLayout({
@@ -28,13 +32,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col transition-colors duration-300" style={{ background: 'var(--bg-primary)' }}>
-        <ThemeToggle />
-        <CustomCursor />
-        <MiniPlayer />
-        {children}
+      <body className="min-h-full bg-graph-paper text-[var(--ink-primary)] selection:bg-[#E5BF89]/60 selection:text-[#3B2D24]">
+        {/* Subtle tactile paper grain overlay */}
+        <div className="paper-grain" aria-hidden="true" />
+        <div className="relative z-10 min-h-screen">{children}</div>
       </body>
     </html>
   );
